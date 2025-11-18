@@ -1,0 +1,36 @@
+
+npm init -y
+npm install typescript
+npx tsc --init
+rootDir && outDir
+npm install prisma express @types/express
+npx prisma init
+
+step 1
+in prisma.config.ts
+import "dotenv/config"; 
+then move prisma.config.ts to src
+
+step 2
+in prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+step 3
+npx prisma generate
+* you should see a client folder in node_modules/@prisma
+
+step 4 
+add DATABASE_URL in .env
+npx prisma migrate dev
+
+step 5
+in package.json
+"dev": "tsc -b && node dist/index.js"
